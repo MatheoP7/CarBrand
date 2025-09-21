@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarBrand | Model 4</title>
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="stylesheet" href="/CSS/carModels.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">CarBrand</div>
+
+            <!-- Hamburger -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- Nav links -->
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="./ModelsMainPage.html">Models</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+
+
+    <!-- Hero model 4 -->
+    <section class="model-hero">
+        <video autoplay muted loop playsinline class="model-video">
+            <source src="../images/Model4.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Model 4</h1>
+            <p>Pure performance. Ultimate design.</p>
+        </div>
+    </section>
+
+    <!-- Performance Specs Card -->
+    <section class="specs">
+        <h2>Performance Specs</h2>
+
+        <!-- Cards Grid -->
+        <div class="specs-grid">
+            <div class="spec-card">
+                <h3>Price</h3>
+                <p>$120,000</p>
+            </div>
+
+            <div class="spec-card toggleable" id="technical-specs-card">
+                <h3>Full Technical Specs</h3>
+                <p>Click to see full details</p>
+            </div>
+
+            <div class="spec-card toggleable" id="finance-card">
+                <h3>Finance Calculator</h3>
+                <p>Click to calculate your monthly payment</p>
+            </div>
+        </div> <!-- end .specs-grid -->
+
+        <!-- Expandable Technical Specs -->
+        <div class="specs-table" id="technical-specs-table">
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Max Speed</td>
+                        <td>320 km/h</td>
+                    </tr>
+                    <tr>
+                        <td>0-100 km/h</td>
+                        <td>3.2 s</td>
+                    </tr>
+                    <tr>
+                        <td>Fuel Consumption</td>
+                        <td>8.1 L/100km</td>
+                    </tr>
+                    <tr>
+                        <td>CO₂ Emissions</td>
+                        <td>185 g/km</td>
+                    </tr>
+                    <tr>
+                        <td>Body Type</td>
+                        <td>Sedan</td>
+                    </tr>
+                    <tr>
+                        <td>Doors</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Length</td>
+                        <td>4700 mm</td>
+                    </tr>
+                    <tr>
+                        <td>Width</td>
+                        <td>1825 mm</td>
+                    </tr>
+                    <tr>
+                        <td>Height</td>
+                        <td>1450 mm</td>
+                    </tr>
+                    <tr>
+                        <td>Weight</td>
+                        <td>1535 kg</td>
+                    </tr>
+                    <tr>
+                        <td>Engine Power</td>
+                        <td>650 hp</td>
+                    </tr>
+                    <tr>
+                        <td>Torque</td>
+                        <td>800 Nm</td>
+                    </tr>
+                    <tr>
+                        <td>Transmission</td>
+                        <td>8-speed Automatic, RWD</td>
+                    </tr>
+                    <tr>
+                        <td>Fuel Type</td>
+                        <td>Gasoline</td>
+                    </tr>
+                    <tr>
+                        <td>Seats</td>
+                        <td>5</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Expandable Finance Calculator -->
+        <div class="specs-table" id="finance-table">
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Car Price</td>
+                        <td>$120,000</td>
+                    </tr>
+                    <tr>
+                        <td>Down Payment (min 10%)</td>
+                        <td>
+                            $<input type="number" id="down-payment-input" value="12000" min="12000" step="1000">
+                            <small id="down-payment-warning" style="color:#e63946; display:none;">
+                                Minimum down payment is $12,000
+                            </small>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Loan Term</td>
+                        <td>
+                            <select id="loan-term">
+                                <option value="12">12 months</option>
+                                <option value="24" selected>24 months</option>
+                                <option value="36">36 months</option>
+                                <option value="48">48 months</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Interest Rate</td>
+                        <td>3%</td>
+                    </tr>
+                    <tr>
+                        <td>Monthly Payment</td>
+                        <td>$<span id="monthly-payment">4,350</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+            <img src="../images/carModelsTestImage.png" alt="Model 1 front view">
+            <img src="../images/carModelsTestImage.png" alt="Model 1 side view">
+            <img src="../images/carModelsTestImage.png" alt="Model 1 interior">
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Experience the Model 4</h2>
+        <p>Book your test drive today and feel the thrill.</p>
+        <a href="./contact.html" class="cta-btn">Book a Test Drive</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Brand / About -->
+            <div class="footer-about">
+                <h2 class="footer-logo">CarBrand</h2>
+                <p>Delivering the ultimate driving experience with luxury, performance, and innovation.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#models">Models</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> +1 234 567 89</li>
+                    <li><i class="fas fa-envelope"></i> info@carbrand.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Auto Ave, City</li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 CarBrand. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <script src="/JavaScript/script.js"></script>
+
+</body>
+
+</html>

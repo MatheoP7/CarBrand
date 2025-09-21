@@ -1,0 +1,526 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    line-height: 1.6;
+}
+
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    transition: background 0.3s ease, transform 0.3s ease;
+    z-index: 1000;
+}
+
+.navbar.black {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.navbar.hidden {
+    transform: translateY(-100%);
+}
+
+.nav-content {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    /* centers logo */
+    align-items: center;
+    position: relative;
+    /* needed for absolute hamburger */
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.6rem;
+    z-index: 1000;
+}
+
+/* Hamburger */
+.hamburger {
+    position: absolute;
+    left: 1.5rem;
+    /* place on the far left */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.hamburger span {
+    height: 2px;
+    /* thinner for sleek look */
+    width: 100%;
+    background: white;
+    border-radius: 1px;
+    transition: all 0.4s ease;
+}
+
+/* Sleek animation */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+}
+
+/* Nav links inside hamburger */
+.nav-links {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    /* slide in from left */
+    height: 100vh;
+    width: 250px;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* center horizontally */
+    justify-content: center;
+    /* center vertically */
+    gap: 2rem;
+    list-style: none;
+    transition: left 0.4s ease;
+    z-index: 1000;
+}
+
+.nav-links.show {
+    left: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    position: relative;
+    /* needed for underline animation */
+    transition: color 0.3s ease;
+}
+
+/* Smooth underline animation */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #e63946;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #e63946;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+
+
+/* Hero */
+.model-hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.model-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+}
+
+
+
+/* Specs */
+.specs {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.spec-card {
+    background: #222;
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.spec-card h3 {
+    margin-bottom: 0.5rem;
+    color: #e63946;
+}
+
+
+/* Specs Section */
+.specs {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.specs h2 {
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #fff;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.spec-card {
+    background: #222;
+    padding: 2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+    position: relative;
+}
+
+.spec-card:hover {
+    background: #333;
+    transform: translateY(-5px);
+}
+
+.spec-card h3 {
+    margin-bottom: 0.5rem;
+    color: #e63946;
+}
+
+/* Toggle arrow */
+.spec-card.toggleable::after {
+    content: "▼";
+    position: absolute;
+    right: 1rem;
+    top: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.spec-card.toggleable.active::after {
+    transform: rotate(180deg);
+}
+
+/* Expandable tables */
+.specs-table {
+    width: 100%;
+    max-width: 1200px;
+    margin: 1rem auto 0;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.6s ease, opacity 0.4s ease, padding 0.4s ease;
+    background: #111;
+    border-radius: 10px;
+    padding: 0 1rem;
+}
+
+.specs-table.show {
+    max-height: 2000px;
+    opacity: 1;
+    padding: 1rem;
+}
+
+.specs-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.specs-table th,
+.specs-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #333;
+    font-size: 0.95rem;
+    color: #ddd;
+}
+
+.specs-table th {
+    background: #222;
+    color: #e63946;
+    font-weight: bold;
+}
+
+.specs-table tr:last-child td {
+    border-bottom: none;
+}
+
+.specs-table tr:hover {
+    background: #2a2a2a;
+}
+
+.specs-table td:first-child {
+    font-weight: bold;
+    color: #fff;
+    width: 35%;
+}
+
+/* Finance input styling */
+#down-payment-input {
+    width: 100px;
+    padding: 0.3rem;
+    border-radius: 5px;
+    border: none;
+    background: #222;
+    color: #fff;
+}
+
+#down-payment-input:invalid {
+    border: 1px solid #e63946;
+}
+
+
+
+
+
+
+
+
+
+
+/* Gallery */
+.gallery {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.gallery-grid img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+
+
+/* CTA */
+.cta {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #e63946;
+}
+
+.cta h2,
+.cta p {
+    margin-bottom: 1rem;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: #fff;
+    color: #e63946;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    background: #ddd;
+}
+
+
+
+/* Footer */
+.footer {
+    background: #111;
+    color: #ddd;
+    padding-top: 3rem;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.95rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 3rem;
+}
+
+.footer-logo {
+    color: #e10600;
+    /* luxury accent color */
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.footer-about p {
+    line-height: 1.6;
+    color: #ccc;
+}
+
+.footer h4 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.footer-links ul,
+.footer-contact ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li,
+.footer-contact li {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #e10600;
+}
+
+.footer-contact i {
+    margin-right: 0.5rem;
+    color: #e10600;
+    min-width: 18px;
+}
+
+/* Social Icons */
+.footer-social .social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-social a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #e10600;
+    color: #fff;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.footer-social a:hover {
+    background: #b00400;
+    transform: translateY(-3px);
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    border-top: 1px solid #333;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+
+
+
+/* Small mobile devices */
+@media (max-width: 600px) {
+
+    .hero-video-overlay h1,
+    .contact-hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-video-overlay p,
+    .contact-hero-content p {
+        font-size: 1rem;
+    }
+
+    .hero-video-overlay .hero-btn,
+    .cta-btn,
+    .about-btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .footer-social a {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+    }
+
+    .experience-card video {
+        height: auto;
+        aspect-ratio: 16/9;
+    }
+}

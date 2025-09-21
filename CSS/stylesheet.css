@@ -1,0 +1,685 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background: #f5f5f5;
+    color: #222;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    transition: background 0.3s ease, transform 0.3s ease;
+    z-index: 1000;
+}
+
+.navbar.black {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.navbar.hidden {
+    transform: translateY(-100%);
+}
+
+.nav-content {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    /* centers logo */
+    align-items: center;
+    position: relative;
+    /* needed for absolute hamburger */
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.6rem;
+    z-index: 1000;
+}
+
+/* Hamburger */
+.hamburger {
+    position: absolute;
+    left: 1.5rem;
+    /* place on the far left */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.hamburger span {
+    height: 2px;
+    /* thinner for sleek look */
+    width: 100%;
+    background: white;
+    border-radius: 1px;
+    transition: all 0.4s ease;
+}
+
+/* Sleek animation */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+}
+
+/* Nav links inside hamburger */
+.nav-links {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    /* slide in from left */
+    height: 100vh;
+    width: 250px;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* center horizontally */
+    justify-content: center;
+    /* center vertically */
+    gap: 2rem;
+    list-style: none;
+    transition: left 0.4s ease;
+    z-index: 1000;
+}
+
+.nav-links.show {
+    left: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    position: relative;
+    /* needed for underline animation */
+    transition: color 0.3s ease;
+}
+
+/* Smooth underline animation */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #e63946;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #e63946;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+
+
+
+/*************************** Loading screen *********************************/
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    /* all black */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    /* make sure it sits above everything */
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loading-screen h1 {
+    color: #fff;
+    font-size: 3rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: fadeInOut 2s ease forwards;
+}
+
+/* Text fade effect */
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Hidden state */
+#loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+
+
+
+/* first hero of main website */
+.hero {
+    position: relative;
+    /* Needed for overlay */
+    height: 100vh;
+    background: url('../images/firstCarHeroBackroundImage.png') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Gradient overlay for readability */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradient: top slightly transparent, bottom darker */
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6));
+    z-index: 0;
+    /* behind text */
+}
+
+/* Make sure text is above overlay */
+.hero h1,
+.hero p {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* New Video Hero Section */
+.hero-video-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-video-section video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero-video-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    /* overlay for readability */
+    z-index: 1;
+}
+
+.hero-video-overlay {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-video-overlay h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-video-overlay p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.hero-video-overlay .hero-btn {
+    padding: 0.9rem 2rem;
+    background: #e10600;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.hero-video-overlay .hero-btn:hover {
+    background: #b00000;
+    transform: translateY(-3px);
+}
+
+/* Sections */
+.section {
+    min-height: 100vh;
+    padding: 4rem 2rem;
+}
+
+
+
+/* About Us Section */
+.about-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 2rem;
+    background: #111;
+    /* dark sleek background */
+    color: #fff;
+}
+
+.about-container {
+    display: flex;
+    max-width: 1200px;
+    width: 90%;
+    gap: 3rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #e10600;
+    /* accent color to match video hero button */
+}
+
+.about-text p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.about-btn {
+    padding: 0.8rem 2rem;
+    background: #e10600;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.about-btn:hover {
+    background: #b00000;
+    transform: translateY(-3px);
+}
+
+/* About Image */
+.about-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    object-fit: cover;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+    .about-container {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .about-image img {
+        margin-bottom: 2rem;
+    }
+}
+
+
+
+/* Experience Section */
+.experience-section {
+    background: #111;
+    /* dark sleek background */
+    color: #fff;
+    padding: 6rem 2rem;
+    text-align: center;
+}
+
+.experience-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.experience-container h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #e10600;
+    /* accent color to match hero */
+}
+
+.experience-container p {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+}
+
+.experience-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.experience-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    /* glass effect */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.experience-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.experience-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.experience-card blockquote {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+.experience-card span {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #e10600;
+}
+
+.experience-card video {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+
+/* Responsive */
+@media (max-width: 900px) {
+    .experience-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-card img {
+        height: 250px;
+    }
+}
+
+
+/* contact hero main page */
+.contact-hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+.contact-hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.contact-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    /* dark overlay for readability */
+    z-index: 1;
+}
+
+.contact-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.contact-hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.contact-hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.cta-btn {
+    background: #e10600;
+    /* accent color */
+    color: #fff;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(225, 6, 0, 0.6);
+}
+
+
+/* Footer */
+.footer {
+    background: #111;
+    color: #ddd;
+    padding-top: 3rem;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.95rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 3rem;
+}
+
+.footer-logo {
+    color: #e10600;
+    /* luxury accent color */
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.footer-about p {
+    line-height: 1.6;
+    color: #ccc;
+}
+
+.footer h4 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.footer-links ul,
+.footer-contact ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li,
+.footer-contact li {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #e10600;
+}
+
+.footer-contact i {
+    margin-right: 0.5rem;
+    color: #e10600;
+    min-width: 18px;
+}
+
+/* Social Icons */
+.footer-social .social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-social a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #e10600;
+    color: #fff;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.footer-social a:hover {
+    background: #b00400;
+    transform: translateY(-3px);
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    border-top: 1px solid #333;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+
+
+
+/* Small mobile devices */
+@media (max-width: 600px) {
+
+    .hero-video-overlay h1,
+    .contact-hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-video-overlay p,
+    .contact-hero-content p {
+        font-size: 1rem;
+    }
+
+    .hero-video-overlay .hero-btn,
+    .cta-btn,
+    .about-btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .footer-social a {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+    }
+
+    .experience-card video {
+        height: auto;
+        aspect-ratio: 16/9;
+    }
+}

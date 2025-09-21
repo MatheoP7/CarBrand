@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | CarBrand</title>
+    <link rel="icon" type="image/png" href="./images/favicon.png">
+    <link rel="stylesheet" href="./CSS/stylesheet.css" />
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">CarBrand</div>
+
+            <!-- Hamburger -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- Nav links -->
+            <ul class="nav-links" id="nav-links">
+                <li><a href="./views/ModelsMainPage.html">Models</a></li>
+                <li><a href="./views/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+
+
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <h1>CarBrand</h1>
+    </div>
+
+
+
+
+
+    <!-- Original Hero Section -->
+    <section class="hero">
+        <h1>Experience the Drive</h1>
+        <p>Luxury. Performance. Innovation.</p>
+    </section>
+
+    <!-- New Video Hero Section -->
+    <section class="hero-video-section">
+        <video autoplay muted loop playsinline>
+            <source src="./images/secondHeroCarInRain.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-video-overlay">
+            <h1>Experience Performance</h1>
+            <p>The future of driving, today.</p>
+            <a href="./views/ModelsMainPage.html" target="_blank" class="hero-btn">Discover Our Models</a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>About Us</h2>
+                <p>
+                    At CarBrand, we combine innovation and performance to create extraordinary driving experiences.
+                    Our team is dedicated to pushing the boundaries of design, technology, and luxury, ensuring every
+                    car
+                    is a masterpiece both inside and out.
+                </p>
+                <a href="#models" class="about-btn">More about us.</a>
+            </div>
+            <div class="about-image">
+                <img src="./images/aboutUsPicture.jpg" alt="Luxury Car">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience-section">
+        <div class="experience-card">
+            <video autoplay muted loop playsinline>
+                <source src="./images/experienceDriver1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <blockquote>
+                "Driving a CarBrand vehicle is pure adrenaline. The performance is unmatched and the design
+                turns heads everywhere."
+            </blockquote>
+            <span>– Alex R.</span>
+        </div>
+
+        <div class="experience-card">
+            <video autoplay muted loop playsinline>
+                <source src="./images/experienceDriver2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <blockquote>
+                "Every ride feels like a first-class experience. Comfort, technology, and power in perfect
+                harmony."
+            </blockquote>
+            <span>– Mia L.</span>
+        </div>
+
+        <div class="experience-card">
+            <video autoplay muted loop playsinline>
+                <source src="./images/enperienceDriver3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <blockquote>
+                "The thrill of driving on open roads with CarBrand is something you simply cannot describe — you
+                have to experience it."
+            </blockquote>
+            <span>– James K.</span>
+        </div>
+    </section>
+
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <!-- Background can be an image or a video -->
+        <video autoplay muted loop playsinline class="contact-hero-video">
+            <source src="./images/contactMainPageVideo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <!-- Overlay for readability -->
+        <div class="contact-hero-overlay"></div>
+
+        <!-- Centered content -->
+        <div class="contact-hero-content">
+            <h1>Get in Touch with Us</h1>
+            <p>We’re ready to answer your questions and schedule test drives.</p>
+            <a href="./views/contact.html" class="cta-btn">Contact</a>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Brand / About -->
+            <div class="footer-about">
+                <h2 class="footer-logo">CarBrand</h2>
+                <p>Delivering the ultimate driving experience with luxury, performance, and innovation.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#models">Models</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> +1 234 567 89</li>
+                    <li><i class="fas fa-envelope"></i> info@carbrand.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Auto Ave, City</li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 CarBrand. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <script src="./JavaScript/script.js"></script>
+</body>
+
+</html>
